@@ -14,7 +14,13 @@
       };
       wallpaper = {
         engine-enabled = true;
-        cycling-directory = "/home/eeritvan/Downloads/abstract-grayscale-layered-wavy-shapes.jpg";
+        monitors = [
+          {
+            name = "*";
+            wallpaper = "/home/eeritvan/Downloads/abstract-grayscale-layered-wavy-shapes.jpg";
+            fit-mode = "fill";
+          }
+        ];
       };
     };
   };

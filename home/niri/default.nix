@@ -1,19 +1,8 @@
-{ pkgs, inputs, lib, ... }: {
-  imports = [
-    inputs.niri.homeModules.niri
-  ];
-
+{ ... }: {
   programs.niri = {
-    enable = true;
-    package = inputs.niri.packages.${pkgs.system}.niri-unstable;
     settings = {
       prefer-no-csd = true;
-      spawn-at-startup = [
-        {
-          command = [ "wayle" "panel" "start" ];
-        }
-      ];
-      outputs."DP-2" = {
+      outputs."DP-5" = {
         mode = {
           width = 1920;
           height = 1080;

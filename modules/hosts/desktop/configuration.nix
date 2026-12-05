@@ -2,9 +2,17 @@
   flake.nixosModules.desktopConfiguration = { pkgs, lib, config, ... }: {
     imports = [
       self.nixosModules.desktopHardware
+      inputs.niri.nixosModules.niri
       inputs.lanzaboote.nixosModules.lanzaboote
       inputs.home-manager.nixosModules.home-manager
     ];
+
+    nixpkgs.overlays = [ inputs.niri.overlays.niri ];
+
+    programs.niri = {
+      enable = true;
+      package = pkgs.niri-unstable;
+    };
 
     nix = {
       settings.auto-optimise-store = true;
@@ -29,6 +37,22 @@
       };
     };
 
+    systemd.services.nix-profile-wipe-history = {
+      description = "Remove old Nix user profile generations";
+      serviceConfig = {
+        User = "eeritvan";
+        ExecStart = "${config.nix.package}/bin/nix profile wipe-history --older-than 7d --profile /home/eeritvan/.local/state/nix/profiles/profile";
+      };
+    };
+
+    systemd.timers.nix-profile-wipe-history = {
+      wantedBy = [ "timers.target" ];
+      timerConfig = {
+        OnCalendar = "Sun 23:00";
+        Persistent = true;
+      };
+    };
+
     home-manager = {
       useGlobalPkgs = true;
       # useUserPackages = true;
@@ -46,6 +70,7 @@
 
     security = {
       pam.services.swaylock = {};
+      pam.services.greetd.enableGnomeKeyring = true;
       tpm2 = {
         enable = true;
         pkcs11.enable = true;
@@ -129,16 +154,11 @@
 
     services.greetd = {
       enable = true;
-      settings = rec {
-        initial_session = {
-          command = "niri";
-          user = "eeritvan";
-        };
-        default_session = initial_session;
+      settings.default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --cmd ${config.programs.niri.package}/bin/niri-session";
+        user = "greeter";
       };
     };
-
-    systemd.user.services.niri.enableDefaultPath = false;
 
     # Define a user account. Don't forget to set a password with ‘passwd’.
     users = {
@@ -178,6 +198,8 @@
         enable = true;
         package = pkgs.openrgb-with-all-plugins;
       };
+      gnome.gnome-keyring.enable = true;
+      gnome.gcr-ssh-agent.enable = false;
     };
 
     nixpkgs.config.allowUnfree = true;

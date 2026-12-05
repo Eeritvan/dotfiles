@@ -28,13 +28,11 @@
     pkgs.discord
     pkgs.bruno
     pkgs.libinput
+    pkgs.epic-games-launcher
+    pkgs.github-copilot-cli
 
     pkgs.awww
     pkgs.devenv
-
-    pkgs.android-tools
-    pkgs.android-studio
-    pkgs.javaPackages.compiler.openjdk17
 
     pkgs.obsidian
 
