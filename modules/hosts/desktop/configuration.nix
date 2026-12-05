@@ -5,6 +5,7 @@
       inputs.niri.nixosModules.niri
       inputs.lanzaboote.nixosModules.lanzaboote
       inputs.home-manager.nixosModules.home-manager
+      inputs.dms-plugin-registry.nixosModules.default
     ];
 
     nixpkgs.overlays = [ inputs.niri.overlays.niri ];
@@ -69,7 +70,6 @@
     };
 
     security = {
-      pam.services.swaylock = {};
       pam.services.greetd.enableGnomeKeyring = true;
       tpm2 = {
         enable = true;
@@ -153,11 +153,18 @@
       };
     };
 
-    services.greetd = {
+    services.displayManager.dux-greeter = {
       enable = true;
-      settings.default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --cmd ${config.programs.niri.package}/bin/niri-session";
-        user = "greeter";
+      compositor.name = "niri";
+      configHome = "/home/eeritvan";
+    };
+
+    programs.dux-shell = {
+      enable = true;
+      systemd.enable = true;
+      plugins = {
+        dockerManager.enable = true;
+        dankscale.enable = true;
       };
     };
 

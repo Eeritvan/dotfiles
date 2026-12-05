@@ -2,6 +2,13 @@
   programs.niri = {
     settings = {
       prefer-no-csd = true;
+      outputs."DP-2" = {
+        mode = {
+          width = 1920;
+          height = 1080;
+          refresh = 143.855;
+        };
+      };
       outputs."DP-5" = {
         mode = {
           width = 1920;
@@ -156,6 +163,7 @@
         "Mod+X".action.spawn = "zen-browser";
         "Mod+Q".action.spawn = "ghostty";
         "Mod+P".action.screenshot.show-pointer = false;
+        "Mod+L".action.spawn = ["dms" "ipc" "call" "lock" "lock"];
         "Mod+F".action.maximize-column = [];
         "Mod+Shift+F".action.fullscreen-window = [];
         "Mod+Shift+E".action.quit = [];

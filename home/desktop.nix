@@ -4,13 +4,11 @@
     ./ssh
     ./zed
     ./zsh
-  #  ./swaylock
     ./niri
     # ./tmux
     ./zen
     ./brave
     ./ghostty
-    ./wayle
     # ./pi
   ];
 
