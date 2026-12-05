@@ -145,6 +145,7 @@
     virtualisation = {
       docker = {
         enable = true;
+        daemon.settings.ip = "127.0.0.1";
         autoPrune = {
           enable = true;
           dates = "weekly";
@@ -202,7 +203,10 @@
       gnome.gcr-ssh-agent.enable = false;
     };
 
-    nixpkgs.config.allowUnfree = true;
+    nixpkgs.config = {
+      allowUnfree = true;
+      cudaSupport = true;
+    };
 
     hardware.bluetooth = {
       enable = true;

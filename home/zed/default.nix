@@ -23,6 +23,9 @@
           };
           type = "registry";
         };
+        github-copilot-cli = {
+          type = "registry";
+        };
       };
       middle_click_paste = false;
       redact_private_values = true;
@@ -55,7 +58,6 @@
       };
       agent = {
         dock = "right";
-        sidebar_side = "right";
       };
       project_panel = {
         dock = "left";
