@@ -15,7 +15,6 @@
   home.packages = [
     pkgs.ghostty
     pkgs.nautilus
-    pkgs.wofi
     pkgs.nixd
     pkgs.nil
 

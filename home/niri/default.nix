@@ -158,7 +158,7 @@
         skip-at-startup = true;
       };
       binds = {
-        "Mod+D".action.spawn = ["wofi" "--show" "drun"];
+        "Mod+D".action.spawn = ["dms" "ipc" "call" "spotlight" "toggle"];
         "Mod+C".action.close-window = [];
         "Mod+X".action.spawn = "zen-browser";
         "Mod+Q".action.spawn = "ghostty";

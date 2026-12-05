@@ -58,6 +58,9 @@
       };
       agent = {
         dock = "right";
+        threads_sidebar = {
+          position = "right";
+        };
       };
       project_panel = {
         dock = "left";
