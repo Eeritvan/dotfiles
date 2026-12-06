@@ -92,7 +92,7 @@
       #   # }
       # };
       cursor = {
-        theme = "default";
+        theme = "Bibata-Modern-Ice";
         size = 25;
         hide-when-typing = true;
       };
