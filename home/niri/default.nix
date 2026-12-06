@@ -1,19 +1,31 @@
-{ ... }: {
+{ pkgs, ... }: {
   programs.niri = {
     settings = {
+      # spawn-at-startup = [
+      #   {
+      #     command = [
+      #       "${pkgs.openrgb-with-all-plugins}/bin/openrgb"
+      #       "--startminimized"
+      #     ];
+      #   }
+      # ];
       prefer-no-csd = true;
-      outputs."DP-2" = {
+      outputs."Microstep MSI MAG271C 0x00000850" = {
         mode = {
           width = 1920;
           height = 1080;
           refresh = 143.855;
         };
+        position = {
+          x = 1920;
+          y = 0;
+        };
+        focus-at-startup = true;
       };
-      outputs."DP-5" = {
-        mode = {
-          width = 1920;
-          height = 1080;
-          refresh = 143.855;
+      outputs."Hewlett Packard HP LA2306 3CQ11028F4" = {
+        position = {
+          x = 0;
+          y = 0;
         };
         # scale 2.0
         # transform "90"
@@ -163,10 +175,16 @@
         "Mod+X".action.spawn = "zen-browser";
         "Mod+Q".action.spawn = "ghostty";
         "Mod+P".action.screenshot.show-pointer = false;
-        "Mod+L".action.spawn = ["dms" "ipc" "call" "lock" "lock"];
+        "Mod+F24".action.spawn = ["dms" "ipc" "call" "lock" "lock"];
         "Mod+F".action.maximize-column = [];
         "Mod+Shift+F".action.fullscreen-window = [];
         "Mod+Shift+E".action.quit = [];
+
+        # moving around
+        "Mod+H".action.focus-column-left = [];
+        "Mod+L".action.focus-column-right = [];
+        "Mod+J".action.focus-window-or-workspace-down = [];
+        "Mod+K".action.focus-window-or-workspace-up = [];
       };
     };
   };

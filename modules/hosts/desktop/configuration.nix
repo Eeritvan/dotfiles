@@ -93,6 +93,7 @@
     };
 
     boot = {
+      # kernelModules = [ "i2c-dev" "i2c-piix4" ];
       loader.systemd-boot.enable = lib.mkForce false;
       loader.systemd-boot.editor = false;
       loader.efi.canTouchEfiVariables = true;
