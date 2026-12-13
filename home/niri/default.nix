@@ -108,7 +108,7 @@
           # // urgent-gradient from="#800" to="#a33" angle=45
         };
         border = {
-          width = 3;
+          width = 0;
           # "active-color" = "#ffc87f";
           # inactive-color = "#505050";
           # urgent-color = "#9b0000";

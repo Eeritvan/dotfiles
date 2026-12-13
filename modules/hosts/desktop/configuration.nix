@@ -25,7 +25,6 @@
       settings = {
         substituters = [
           "https://cache.nixos.org"
-          "https://niri.cachix.org"
         ];
         experimental-features = [
           "nix-command"
@@ -33,7 +32,6 @@
         ];
         trusted-public-keys = [
           "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-          "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
         ];
       };
     };
@@ -60,6 +58,10 @@
 
       extraSpecialArgs = {
         inherit inputs;
+        pkgs-stable = import inputs.nixpkgs-stable {
+          inherit (pkgs.stdenv.hostPlatform) system;
+          config.allowUnfree = true;
+        };
       };
 
       users.eeritvan = {
@@ -81,6 +83,8 @@
     environment.systemPackages = [
       pkgs.sbctl # for secure boot
       pkgs.xwayland-satellite # x11 apps
+      pkgs.librepods # librepods-ctl for the AirPods DMS plugin
+      pkgs.gnome-control-center # Niri global shortcut management
     ];
 
     networking = {
@@ -166,6 +170,7 @@
       plugins = {
         dockerManager.enable = true;
         dankscale.enable = true;
+        librepods.enable = true;
       };
     };
 

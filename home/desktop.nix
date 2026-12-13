@@ -1,4 +1,4 @@
-{ pkgs, config, ... }: {
+{ pkgs, pkgs-stable, ... }: {
   imports = [
     ./git
     ./ssh
@@ -27,7 +27,7 @@
     pkgs.nixd
     pkgs.nil
 
-    pkgs.discord
+    pkgs-stable.discord
     pkgs.bruno
     pkgs.libinput
     pkgs.epic-games-launcher
@@ -56,6 +56,6 @@
     homeDirectory = "/home/eeritvan";
   };
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "27.05";
   programs.home-manager.enable = true;
 }
