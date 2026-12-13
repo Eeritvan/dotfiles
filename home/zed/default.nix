@@ -14,6 +14,7 @@
       "oxc"
       "git-firefly"
       "colored-zed-icons-theme"
+      "xml"
     ];
     userSettings = {
       agent_servers = {
