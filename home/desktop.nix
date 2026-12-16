@@ -1,4 +1,4 @@
-{ pkgs, pkgs-stable, ... }: {
+{ pkgs, ... }: {
   imports = [
     ./git
     ./ssh
@@ -27,7 +27,7 @@
     pkgs.nixd
     pkgs.nil
 
-    pkgs-stable.discord
+    pkgs.discord
     pkgs.bruno
     pkgs.libinput
     pkgs.epic-games-launcher

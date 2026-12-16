@@ -58,10 +58,6 @@
 
       extraSpecialArgs = {
         inherit inputs;
-        pkgs-stable = import inputs.nixpkgs-stable {
-          inherit (pkgs.stdenv.hostPlatform) system;
-          config.allowUnfree = true;
-        };
       };
 
       users.eeritvan = {
